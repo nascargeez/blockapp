@@ -15,11 +15,17 @@ const { Server } = require('socket.io');
 const app = express();
 const server = http.createServer(app);
 
-// Allow any origin to connect — fine for local dev / a quick demo.
-// Lock this down to your real domain(s) before going to production.
+// Only allow your actual deployed app + local dev to connect.
+// Add/remove origins here as your hosted URL changes.
+const ALLOWED_ORIGINS = [
+    'https://jocular-kangaroo-1efdc48.netlify.app',
+    'http://localhost:3000',
+    'http://127.0.0.1:5500' // e.g. VS Code Live Server, if used for local testing
+];
+
 const io = new Server(server, {
     cors: {
-        origin: '*',
+        origin: ALLOWED_ORIGINS,
         methods: ['GET', 'POST']
     }
 });
